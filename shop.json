@@ -1,3 +1,4 @@
+
 {
   "settings": {
     "name": "Easy Buy",
@@ -5,97 +6,159 @@
     "contact": "Jastoocool1@gmail.com",
     "cur": "£",
     "currencyCode": "GBP",
-    "salePct": 0,
+    "salePct": 99,
     "announce": "",
     "banner": "images/banner.jpg",
-    "perks": [],
+    "perks": [
+      "Affordable fashion",
+      "Free delivery"
+    ],
     "codes": [
       {
         "code": "Easybuy",
         "percent": 12
       }
     ],
-    "about": "Welcome to Easy Buy — a little home for pre-loved clothes, shoes and accessories. The listings and prices below are examples until you add your own items.",
-    "sizeGuide": "",
+    "about": "Welcome to Easy Buy. Discover affordable clothes, shoes, bags and accessories. Find something you love and give pre-loved fashion a new home.",
+    "sizeGuide": "XS: UK 6-8\nS: UK 8-10\nM: UK 10-12\nL: UK 12-14\nXL: UK 14-16\n\nPlease check individual item descriptions for exact measurements.",
     "delivery": {
-      "note": "Delivery details will be added here.",
-      "options": []
+      "note": "Free delivery. Delivery arrangements and estimated arrival times will be confirmed after your order.",
+      "options": [
+        {
+          "name": "Standard delivery",
+          "price": 0
+        }
+      ]
     },
     "payment": {
       "paypalMe": "",
       "bank": "",
-      "cash": ""
+      "cash": "",
+      "stripeEnabled": false,
+      "stripePublishableKey": "",
+      "checkoutEndpoint": "",
+      "payLaterEnabled": true
     },
-    "faq": [],
+    "accounts": {
+      "enabled": true,
+      "signupPage": "signup.html",
+      "loginEnabled": true,
+      "provider": "Supabase",
+      "dateOfBirthEnabled": false,
+      "ageVerificationEnabled": false
+    },
+    "appearance": {
+      "defaultTheme": "cream",
+      "availableThemes": [
+        "cream",
+        "mocha",
+        "dark",
+        "light"
+      ],
+      "allowCustomerThemeChange": true
+    },
+    "newsletter": {
+      "enabled": true,
+      "note": "Join the Easy Buy mailing list for new arrivals and updates."
+    },
+    "submissions": {
+      "enabled": true,
+      "note": "Have something lovely to sell? Send us your item details for review."
+    },
+    "reviews": {
+      "enabled": true,
+      "moderated": true
+    },
+    "faq": [
+      {
+        "question": "How do I place an order?",
+        "answer": "Add your favourite items to your bag and follow the checkout instructions."
+      },
+      {
+        "question": "Is delivery free?",
+        "answer": "Our current delivery note is free delivery. We will confirm delivery arrangements with you."
+      },
+      {
+        "question": "Can I submit my own items?",
+        "answer": "Yes! Use the Sell With Us section to send us your item details for review."
+      },
+      {
+        "question": "How do I create an account?",
+        "answer": "Select Sign Up or Log In at the top of the website."
+      },
+      {
+        "question": "Can I pay by card?",
+        "answer": "Card payments will be available once our secure Stripe checkout has been connected."
+      },
+      {
+        "question": "Can I return an item?",
+        "answer": "Please contact Easy Buy before ordering if you have questions about an item or our returns arrangements."
+      }
+    ],
     "instagram": "",
     "tiktok": ""
   },
   "products": [
     {
-      "id": "sample-linen-shirt",
-      "name": "Example listing",
+      "id": "linen-shirt",
+      "name": "Example linen shirt",
       "price": 24,
+      "orig": 30,
       "cat": "Men",
       "brand": "Example brand",
       "cond": "Like new",
       "colour": "Green",
-      "desc": "Example product — replace this with your own listing details.",
+      "desc": "Example listing. Replace with your own product details.",
       "added": "2026-11-20",
       "sizes": ["S", "M", "L"],
       "imgs": [],
-      "sold": false
+      "sold": false,
+      "reviews": []
     },
     {
-      "id": "sample-denim-jacket",
-      "name": "Example listing",
+      "id": "denim-jacket",
+      "name": "Example denim jacket",
       "price": 38,
       "cat": "Women",
       "brand": "Example brand",
       "cond": "Good",
-      "desc": "Example product — replace this with your own listing details.",
+      "colour": "Blue",
+      "desc": "Example listing. Replace with your own product details.",
       "added": "2026-11-26",
       "sizes": ["S", "M"],
       "imgs": [],
-      "sold": false
+      "sold": false,
+      "reviews": []
     },
     {
-      "id": "sample-trainers",
-      "name": "Example listing",
+      "id": "trainers",
+      "name": "Example trainers",
       "price": 45,
       "cat": "Shoes",
       "brand": "Example brand",
       "cond": "New with tags",
-      "desc": "Example product — replace this with your own listing details.",
+      "colour": "White",
+      "desc": "Example listing. Replace with your own product details.",
       "added": "2026-10-01",
       "sizes": ["6", "7", "8"],
       "imgs": [],
-      "sold": false
+      "sold": false,
+      "reviews": []
     },
     {
-      "id": "sample-tote-bag",
-      "name": "Example listing",
+      "id": "tote",
+      "name": "Example tote bag",
       "price": 12,
       "cat": "Bags",
       "brand": "Example brand",
       "cond": "Fair",
-      "desc": "Example product — replace this with your own listing details.",
+      "colour": "Beige",
+      "desc": "Example listing. Replace with your own product details.",
       "added": "2026-11-27",
       "sizes": [],
       "imgs": [],
-      "sold": true
-    },
-    {
-      "id": "sample-item-5",
-      "name": "Example listing",
-      "price": 0,
-      "cat": "Other",
-      "brand": "",
-      "cond": "Good",
-      "desc": "Example product — replace this with your own listing details.",
-      "added": "2026-11-29",
-      "sizes": ["S", "M", "L"],
-      "imgs": [],
-      "sold": false
+      "sold": true,
+      "reviews": []
     }
   ]
 }
