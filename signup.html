@@ -4,205 +4,269 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Easy Buy | Account</title>
+  <title>Easy Buy | Sign Up & Login</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <style>
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       min-height: 100vh;
-      background: #f5efe6;
-      color: #38271e;
-      font-family: Arial, sans-serif;
+      padding: 25px;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 25px;
+      background: #f4ede4;
+      color: #493326;
+      font-family: Arial, sans-serif;
     }
+
     .container {
       width: 100%;
-      max-width: 440px;
-      background: #fffdf9;
+      max-width: 450px;
       padding: 35px;
       border-radius: 18px;
-      box-shadow: 0 8px 35px #4a30201a;
+      background: #fffdf9;
+      box-shadow: 0 8px 35px #49332618;
     }
+
     .logo {
       text-align: center;
       font-family: Georgia, serif;
-      font-size: 34px;
+      font-size: 36px;
       font-weight: bold;
-      margin-bottom: 8px;
-      color: #563b2c;
+      color: #65452f;
     }
+
     .subtitle {
       text-align: center;
-      color: #887568;
+      color: #927d6d;
       margin-bottom: 25px;
     }
+
     .tabs {
       display: flex;
-      background: #f0e7dc;
+      gap: 5px;
       padding: 5px;
+      background: #eee3d7;
       border-radius: 10px;
       margin-bottom: 25px;
     }
+
     .tabs button {
       flex: 1;
+      padding: 13px;
       border: 0;
-      padding: 12px;
-      background: transparent;
       border-radius: 8px;
-      cursor: pointer;
-      color: #654c3e;
+      background: transparent;
+      color: #65452f;
       font-weight: bold;
+      cursor: pointer;
     }
+
     .tabs button.active {
       background: #684a37;
       color: white;
     }
+
     label {
       display: block;
+      margin: 15px 0 7px;
       font-size: 14px;
       font-weight: bold;
-      margin: 15px 0 7px;
     }
+
     input {
       width: 100%;
       padding: 13px;
-      border: 1px solid #dfd2c5;
+      border: 1px solid #ddcdbd;
       border-radius: 9px;
-      background: white;
       font-size: 15px;
-      color: #38271e;
+      background: white;
+      color: #493326;
     }
+
     input:focus {
       outline: 2px solid #b99b81;
       border-color: transparent;
     }
-    .password-wrap { position: relative; }
-    .password-wrap input { padding-right: 65px; }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    .password-wrap input {
+      padding-right: 65px;
+    }
+
     .show {
       position: absolute;
       right: 10px;
       top: 50%;
       transform: translateY(-50%);
       border: 0;
-      background: none;
+      background: transparent;
       color: #765640;
       cursor: pointer;
     }
+
     .main-button {
       width: 100%;
       padding: 15px;
+      margin-top: 24px;
       border: 0;
       border-radius: 9px;
-      margin-top: 24px;
       background: #684a37;
       color: white;
       font-size: 16px;
       font-weight: bold;
       cursor: pointer;
     }
-    .main-button:hover { background: #4c3427; }
+
+    .main-button:hover {
+      background: #493326;
+    }
+
+    .main-button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
     .link {
       display: block;
+      margin-top: 18px;
       text-align: center;
-      margin-top: 17px;
       color: #765640;
       cursor: pointer;
       text-decoration: underline;
       font-size: 14px;
     }
+
     #message {
       display: none;
-      padding: 12px;
+      padding: 13px;
       margin-top: 18px;
       border-radius: 8px;
-      background: #f0e7dc;
-      color: #563b2c;
+      background: #eee3d7;
+      color: #493326;
       font-size: 14px;
       line-height: 1.5;
       overflow-wrap: anywhere;
     }
+
     .back {
       display: block;
-      text-align: center;
       margin-top: 25px;
-      color: #765640;
+      text-align: center;
       text-decoration: none;
-      font-size: 14px;
+      color: #765640;
     }
+
     .note {
       font-size: 12px;
-      color: #8a7b70;
+      color: #927d6d;
       line-height: 1.5;
-      margin-top: 8px;
     }
-    [hidden] { display: none !important; }
+
+    [hidden] {
+      display: none !important;
+    }
   </style>
 </head>
+
 <body>
   <main class="container">
+
     <div class="logo">Easy Buy</div>
     <p class="subtitle">Your style, your way.</p>
 
     <div class="tabs">
-      <button id="signupTab" class="active" type="button">Sign up</button>
-      <button id="loginTab" type="button">Log in</button>
+      <button type="button" id="signupTab" class="active">Sign up</button>
+      <button type="button" id="loginTab">Log in</button>
     </div>
 
+    <!-- SIGN UP -->
+
     <form id="signupForm">
+
       <label for="fullName">Full name</label>
       <input id="fullName" type="text" autocomplete="name" required>
 
       <label for="dob">Date of birth</label>
       <input id="dob" type="date" required>
-      <p class="note">Your date of birth is used for account details. Only provide accurate information.</p>
 
       <label for="signupEmail">Email address</label>
       <input id="signupEmail" type="email" autocomplete="email" required>
 
       <label for="signupPassword">Password</label>
       <div class="password-wrap">
-        <input id="signupPassword" type="password" minlength="8" autocomplete="new-password" required>
-        <button class="show" type="button" data-toggle="signupPassword">Show</button>
+        <input id="signupPassword" type="password"
+          minlength="8" autocomplete="new-password" required>
+        <button type="button" class="show"
+          data-toggle="signupPassword">Show</button>
       </div>
-      <p class="note">Use at least 8 characters.</p>
+      <p class="note">Password must be at least 8 characters.</p>
 
       <label for="confirmPassword">Confirm password</label>
       <div class="password-wrap">
-        <input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" required>
-        <button class="show" type="button" data-toggle="confirmPassword">Show</button>
+        <input id="confirmPassword" type="password"
+          minlength="8" autocomplete="new-password" required>
+        <button type="button" class="show"
+          data-toggle="confirmPassword">Show</button>
       </div>
 
-      <button class="main-button" type="submit" id="signupButton">Create account</button>
+      <button class="main-button" type="submit" id="signupButton">
+        Create account
+      </button>
     </form>
 
+    <!-- LOG IN -->
+
     <form id="loginForm" hidden>
+
       <label for="loginEmail">Email address</label>
       <input id="loginEmail" type="email" autocomplete="email" required>
 
       <label for="loginPassword">Password</label>
       <div class="password-wrap">
-        <input id="loginPassword" type="password" autocomplete="current-password" required>
-        <button class="show" type="button" data-toggle="loginPassword">Show</button>
+        <input id="loginPassword" type="password"
+          autocomplete="current-password" required>
+        <button type="button" class="show"
+          data-toggle="loginPassword">Show</button>
       </div>
 
-      <button class="main-button" type="submit" id="loginButton">Log in</button>
-      <a class="link" href="#" id="forgotPassword">Forgot your password?</a>
+      <button class="main-button" type="submit" id="loginButton">
+        Log in
+      </button>
+
+      <a class="link" href="#" id="forgotPassword">
+        Forgot your password?
+      </a>
     </form>
 
     <div id="message" role="status" aria-live="polite"></div>
-    <a class="back" href="index.html">← Back to Easy Buy</a>
+
+    <a class="back"
+      href="https://jastoocool1-eng.github.io/easy-buy/">
+      ← Back to Easy Buy
+    </a>
+
   </main>
 
 <script>
-  // Your Easy Buy Supabase project details
-  const SUPABASE_URL = "https://wagfidpkqjpdqqkzoaij.supabase.co";
-  const SUPABASE_KEY = "PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE";
+  // EASY BUY SUPABASE CONNECTION
 
-  const REDIRECT_URL = "https://jastooocool1-eng.github.io/easy-buy/";
+  const SUPABASE_URL =
+    "https://wagfidpkqjpdqqkzoaij.supabase.co";
+
+  // Replace this with your Supabase PUBLISHABLE key.
+  const SUPABASE_KEY =
+    "PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE";
+
+  // CORRECT EASY BUY WEBSITE ADDRESS
+  const REDIRECT_URL =
+    "https://jastoocool1-eng.github.io/easy-buy/";
 
   const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
@@ -211,8 +275,6 @@
 
   const signupForm = document.getElementById("signupForm");
   const loginForm = document.getElementById("loginForm");
-  const signupTab = document.getElementById("signupTab");
-  const loginTab = document.getElementById("loginTab");
   const message = document.getElementById("message");
 
   function showMessage(text) {
@@ -221,46 +283,59 @@
   }
 
   function switchTab(tab) {
-    const signingUp = tab === "signup";
-    signupForm.hidden = !signingUp;
-    loginForm.hidden = signingUp;
-    signupTab.classList.toggle("active", signingUp);
-    loginTab.classList.toggle("active", !signingUp);
+    const signup = tab === "signup";
+
+    signupForm.hidden = !signup;
+    loginForm.hidden = signup;
+
+    document.getElementById("signupTab")
+      .classList.toggle("active", signup);
+
+    document.getElementById("loginTab")
+      .classList.toggle("active", !signup);
+
     message.style.display = "none";
   }
 
-  signupTab.addEventListener("click", () => switchTab("signup"));
-  loginTab.addEventListener("click", () => switchTab("login"));
+  document.getElementById("signupTab").onclick =
+    () => switchTab("signup");
+
+  document.getElementById("loginTab").onclick =
+    () => switchTab("login");
 
   document.querySelectorAll("[data-toggle]").forEach(button => {
     button.addEventListener("click", () => {
       const field = document.getElementById(button.dataset.toggle);
-      const showing = field.type === "text";
-      field.type = showing ? "password" : "text";
-      button.textContent = showing ? "Show" : "Hide";
+      field.type = field.type === "password" ? "text" : "password";
+      button.textContent = field.type === "password" ? "Show" : "Hide";
     });
   });
 
-  function checkConfiguration() {
+  function checkSetup() {
     if (
       !SUPABASE_KEY ||
       SUPABASE_KEY === "sb_publishable_82SBdzzyqXtErcDWrTnM7w_aw2TGM2t"
     ) {
-      showMessage("Setup needed: add your Supabase publishable key in this file before using accounts.");
+      showMessage("Please add your Supabase Publishable key to finish setup.");
       return false;
     }
+
     return true;
   }
 
+  // CREATE ACCOUNT
+
   signupForm.addEventListener("submit", async event => {
     event.preventDefault();
-    if (!checkConfiguration()) return;
+
+    if (!checkSetup()) return;
 
     const name = document.getElementById("fullName").value.trim();
     const dob = document.getElementById("dob").value;
     const email = document.getElementById("signupEmail").value.trim();
     const password = document.getElementById("signupPassword").value;
     const confirm = document.getElementById("confirmPassword").value;
+
     const button = document.getElementById("signupButton");
 
     if (password !== confirm) {
@@ -268,7 +343,7 @@
       return;
     }
 
-    if (new Date(dob) >= new Date()) {
+    if (!dob || new Date(dob + "T00:00:00") >= new Date()) {
       showMessage("Please enter a valid date of birth.");
       return;
     }
@@ -278,10 +353,12 @@
 
     try {
       const { data, error } = await supabaseClient.auth.signUp({
-        email,
-        password,
+        email: email,
+        password: password,
+
         options: {
           emailRedirectTo: REDIRECT_URL,
+
           data: {
             full_name: name,
             date_of_birth: dob
@@ -292,11 +369,14 @@
       if (error) throw error;
 
       if (data.session) {
-        showMessage("Your account has been created. Taking you to Easy Buy...");
-        window.location.href = "settings.html";
+        showMessage("Account created! Taking you to your account...");
+        window.location.href = REDIRECT_URL + "settings.html";
       } else {
-        showMessage("Account created! Please check your email and click the confirmation link. It should take you back to Easy Buy.");
+        showMessage(
+          "Your account has been created! Please check your email and click the confirmation link. You will be returned to Easy Buy."
+        );
       }
+
     } catch (error) {
       showMessage(error.message);
     } finally {
@@ -305,12 +385,16 @@
     }
   });
 
+  // LOG IN
+
   loginForm.addEventListener("submit", async event => {
     event.preventDefault();
-    if (!checkConfiguration()) return;
+
+    if (!checkSetup()) return;
 
     const email = document.getElementById("loginEmail").value.trim();
     const password = document.getElementById("loginPassword").value;
+
     const button = document.getElementById("loginButton");
 
     button.disabled = true;
@@ -324,8 +408,10 @@
 
       if (error) throw error;
 
-      showMessage("Login successful. Opening your account...");
-      window.location.href = "settings.html";
+      showMessage("Login successful!");
+
+      window.location.href = REDIRECT_URL + "settings.html";
+
     } catch (error) {
       showMessage(error.message);
     } finally {
@@ -334,28 +420,39 @@
     }
   });
 
-  document.getElementById("forgotPassword").addEventListener("click", async event => {
-    event.preventDefault();
-    if (!checkConfiguration()) return;
+  // PASSWORD RESET
 
-    const email = document.getElementById("loginEmail").value.trim();
+  document.getElementById("forgotPassword")
+    .addEventListener("click", async event => {
 
-    if (!email) {
-      showMessage("Enter your email address first, then click Forgot your password.");
-      return;
-    }
+      event.preventDefault();
 
-    try {
-      const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
-        redirectTo: REDIRECT_URL
-      });
+      if (!checkSetup()) return;
 
-      if (error) throw error;
-      showMessage("Password reset email sent. Please check your inbox.");
-    } catch (error) {
-      showMessage(error.message);
-    }
-  });
+      const email =
+        document.getElementById("loginEmail").value.trim();
+
+      if (!email) {
+        showMessage("Enter your email address first.");
+        return;
+      }
+
+      try {
+        const { error } =
+          await supabaseClient.auth.resetPasswordForEmail(email, {
+            redirectTo: REDIRECT_URL
+          });
+
+        if (error) throw error;
+
+        showMessage("Password reset email sent. Check your inbox.");
+
+      } catch (error) {
+        showMessage(error.message);
+      }
+    });
 </script>
+
 </body>
 </html>
+
