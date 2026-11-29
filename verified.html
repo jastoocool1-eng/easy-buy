@@ -24,7 +24,7 @@ a{display:inline-block;margin-top:20px;padding:14px 25px;background:#684a37;colo
 
 <script>
 const SUPABASE_URL = "https://wagfidpkqjpdqqkzoaij.supabase.co";
-const SUPABASE_KEY = "PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE";
+const SUPABASE_KEY = "sb_publishable_82SBdzzyqXtErcDWrTnM7w_aw2TGM2t";
 
 const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -52,7 +52,7 @@ async function verifyEmail() {
       throw new Error("The confirmation link is missing its verification code. Please request a new email.");
     }
 
-    heading.textContent = "Email verified!";
+    heading.textContent = "Email ez verified!";
     message.textContent = "Your Easy Buy account is now confirmed. You can log in.";
     login.hidden = false;
 
