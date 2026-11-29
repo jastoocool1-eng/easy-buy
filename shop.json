@@ -2,17 +2,110 @@
   "settings": {
     "name": "Easy Buy",
     "tagline": "Discover your next favourite outfit",
-    "contact": "",
+    "contact": "Jastoocool1@gmail.com",
     "cur": "£",
-    "salePct": 0,
-    "codes": { "WELCOME10": 10 },
-    "delivery": "Delivery and returns: write your delivery times, costs and returns policy here.",
-    "banner": ""
+    "currencyCode": "GBP",
+    "salePct": 1,
+    "announce": "",
+    "banner": "images/banner.jpg",
+    "perks": [],
+    "codes": [
+      {
+        "code": "Easybuy",
+        "percent": 12
+      }
+    ],
+    "about": "welcome to easy buy this is where we sell clothes shoes and other stuff to help you buy for cheaper prices",
+    "sizeGuide": "",
+    "delivery": {
+      "note": "",
+      "options": []
+    },
+    "payment": {
+      "paypalMe": "",
+      "bank": "",
+      "cash": ""
+    },
+    "faq": [],
+    "instagram": "",
+    "tiktok": ""
   },
   "products": [
-    { "id": "linen-shirt", "name": "Linen shirt", "price": 24, "orig": 30, "cat": "Men", "brand": "Example Brand", "cond": "Like new", "sizes": ["S", "M", "L"], "desc": "EXAMPLE ITEM. Replace or delete me.", "img": "", "pay": "", "added": "2026-11-20", "sold": false },
-    { "id": "denim-jacket", "name": "Denim jacket", "price": 38, "cat": "Women", "brand": "Example Brand", "cond": "Good", "sizes": ["S", "M"], "desc": "EXAMPLE ITEM. Replace or delete me.", "img": "", "pay": "", "added": "2026-11-26", "sold": false },
-    { "id": "trainers", "name": "White trainers", "price": 45, "cat": "Shoes", "brand": "Example Brand", "cond": "New with tags", "sizes": ["6", "7", "8"], "desc": "EXAMPLE ITEM. Replace or delete me.", "img": "", "pay": "", "added": "2026-10-01", "sold": false },
-    { "id": "tote", "name": "Canvas tote bag", "price": 12, "cat": "Bags", "cond": "Fair", "sizes": [], "desc": "EXAMPLE ITEM. Replace or delete me.", "img": "", "pay": "", "added": "2026-11-27", "sold": true }
+    {
+      "id": "linen shirt",
+      "name": "uy",
+      "price": 24,
+      "orig": 30,
+      "cat": "Men",
+      "brand": "EASYBUY",
+      "cond": "Like new",
+      "colour": "green",
+      "desc": "EXAMPLE ITEM. Replace or delete me.",
+      "added": "2026-11-20",
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "imgs": [],
+      "sold": false
+    },
+    {
+      "id": "denim-jacket",
+      "name": "Denim jacket",
+      "price": 38,
+      "cat": "Women",
+      "brand": "Example Brand",
+      "cond": "Good",
+      "desc": "EXAMPLE ITEM. Replace or delete me.",
+      "added": "2026-11-26",
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "imgs": [],
+      "sold": false
+    },
+    {
+      "id": "trainers",
+      "name": "Test",
+      "price": 45,
+      "cat": "Shoes",
+      "brand": "Example Brand",
+      "cond": "New with tags",
+      "desc": "EXAMPLE ITEM. Replace or delete me.",
+      "added": "2026-10-01",
+      "sizes": [
+        "6",
+        "7",
+        "8"
+      ],
+      "imgs": [],
+      "sold": false
+    },
+    {
+      "id": "tote",
+      "name": "Test",
+      "price": 12,
+      "cat": "Bags",
+      "cond": "Fair",
+      "desc": "EXAMPLE ITEM. Replace or delete me.",
+      "added": "2026-11-27",
+      "sizes": [],
+      "imgs": [],
+      "sold": true
+    },
+    {
+      "name": "Testing",
+      "price": 0,
+      "added": "2026-11-29",
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "imgs": [],
+      "sold": false
+    }
   ]
 }
