@@ -5,7 +5,7 @@
     "contact": "Jastoocool1@gmail.com",
     "cur": "£",
     "currencyCode": "GBP",
-    "salePct": 99,
+    "salePct": 0,
     "announce": "",
     "banner": "images/banner.jpg",
     "perks": [],
@@ -15,16 +15,16 @@
         "percent": 12
       }
     ],
-    "about": "welcome to easy buy this is where we sell clothes shoes and other stuff to help you buy for cheaper prices",
+    "about": "Welcome to Easy Buy — a little home for pre-loved clothes, shoes and accessories. The listings and prices below are examples until you add your own items.",
     "sizeGuide": "",
     "delivery": {
-      "note": "free delivery",
+      "note": "Delivery details will be added here.",
       "options": []
     },
     "payment": {
       "paypalMe": "",
       "bank": "",
-      "cash": "ty"
+      "cash": ""
     },
     "faq": [],
     "instagram": "",
@@ -32,78 +32,68 @@
   },
   "products": [
     {
-      "id": "linen shirt",
-      "name": "uy",
+      "id": "sample-linen-shirt",
+      "name": "Example listing",
       "price": 24,
-      "orig": 30,
       "cat": "Men",
-      "brand": "EASYBUY",
+      "brand": "Example brand",
       "cond": "Like new",
-      "colour": "green",
-      "desc": "EXAMPLE ITEM. Replace or delete me.",
+      "colour": "Green",
+      "desc": "Example product — replace this with your own listing details.",
       "added": "2026-11-20",
-      "sizes": [
-        "S",
-        "M",
-        "L"
-      ],
+      "sizes": ["S", "M", "L"],
       "imgs": [],
       "sold": false
     },
     {
-      "id": "denim-jacket",
-      "name": "Denim jacket",
+      "id": "sample-denim-jacket",
+      "name": "Example listing",
       "price": 38,
       "cat": "Women",
-      "brand": "Example Brand",
+      "brand": "Example brand",
       "cond": "Good",
-      "desc": "EXAMPLE ITEM. Replace or delete me.",
+      "desc": "Example product — replace this with your own listing details.",
       "added": "2026-11-26",
-      "sizes": [
-        "S",
-        "M"
-      ],
+      "sizes": ["S", "M"],
       "imgs": [],
       "sold": false
     },
     {
-      "id": "trainers",
-      "name": "Test",
+      "id": "sample-trainers",
+      "name": "Example listing",
       "price": 45,
       "cat": "Shoes",
-      "brand": "Example Brand",
+      "brand": "Example brand",
       "cond": "New with tags",
-      "desc": "EXAMPLE ITEM. Replace or delete me.",
+      "desc": "Example product — replace this with your own listing details.",
       "added": "2026-10-01",
-      "sizes": [
-        "6",
-        "7",
-        "8"
-      ],
+      "sizes": ["6", "7", "8"],
       "imgs": [],
       "sold": false
     },
     {
-      "id": "tote",
-      "name": "Test",
+      "id": "sample-tote-bag",
+      "name": "Example listing",
       "price": 12,
       "cat": "Bags",
+      "brand": "Example brand",
       "cond": "Fair",
-      "desc": "EXAMPLE ITEM. Replace or delete me.",
+      "desc": "Example product — replace this with your own listing details.",
       "added": "2026-11-27",
       "sizes": [],
       "imgs": [],
       "sold": true
     },
     {
-      "name": "Testing",
+      "id": "sample-item-5",
+      "name": "Example listing",
       "price": 0,
+      "cat": "Other",
+      "brand": "",
+      "cond": "Good",
+      "desc": "Example product — replace this with your own listing details.",
       "added": "2026-11-29",
-      "sizes": [
-        "S",
-        "M",
-        "L"
-      ],
+      "sizes": ["S", "M", "L"],
       "imgs": [],
       "sold": false
     }
