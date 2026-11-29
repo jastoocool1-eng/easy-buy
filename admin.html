@@ -1,1 +1,345 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Easy Buy | Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root {
+  --bg:#f7f2ec;--card:#fffdfb;--text:#30251f;
+  --muted:#89796e;--accent:#80543d;--border:#eadfd5;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--border);padding:18px 5%;display:flex;justify-content:space-between;align-items:center}
+.logo{font: bold 27px Georgia,serif}
+a{color:var(--accent)}
+main{max-width:1000px;margin:30px auto;padding:0 16px}
+h1,h2{font-family:Georgia,serif}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;margin:18px 0}
+label{display:block;font-size:13px;font-weight:bold;margin:15px 0 7px}
+input,textarea,select{width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;background:white;color:#30251f;font:inherit}
+textarea{min-height:85px;resize:vertical}
+button{border:0;border-radius:25px;padding:12px 19px;background:var(--accent);color:white;font-weight:bold;cursor:pointer;margin:8px 6px 0 0}
+button.secondary{background:#e9ded4;color:#493528}
+button.danger{background:#a44337}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.product{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--border)}
+.product img{width:70px;height:70px;object-fit:cover;border-radius:8px;background:#eee}
+.product-info{flex:1;min-width:0}
+.product-info p{margin:5px 0;color:var(--muted);font-size:13px}
+#message{color:var(--accent);font-size:14px;white-space:pre-wrap}
+.hidden{display:none}
+.small{font-size:13px;color:var(--muted);line-height:1.5}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.product{align-items:flex-start;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Easy Buy · Admin</div>
+  <div>
+    <a href="index.html">View shop</a>
+    <button id="signOut" class="secondary">Sign out</button>
+  </div>
+</header>
+
+<main>
+  <h1>Shop management</h1>
+  <p class="small">Manage your products and shop appearance.</p>
+  <p id="message">Checking administrator access...</p>
+
+  <div id="adminArea" class="hidden">
+    <section class="card">
+      <h2>Shop appearance</h2>
+      <label for="shopName">Shop name</label>
+      <input id="shopName" value="Easy Buy">
+      <label for="bannerFile">Homepage banner image</label>
+      <input id="bannerFile" type="file" accept="image/*">
+      <p class="small">Upload a banner image. It will be stored in your Supabase image storage.</p>
+      <button id="saveSettings">Save shop settings</button>
+    </section>
+
+    <section class="card">
+      <h2 id="formTitle">Add a new product</h2>
+      <form id="productForm">
+        <input id="productId" type="hidden">
+        <label for="productName">Product name</label>
+        <input id="productName" required maxlength="100" placeholder="e.g. Brown vintage jacket">
+
+        <div class="grid">
+          <div>
+            <label for="productPrice">Price (£)</label>
+            <input id="productPrice" type="number" min="0" step="0.01" required placeholder="15.00">
+          </div>
+          <div>
+            <label for="productCategory">Category</label>
+            <select id="productCategory">
+              <option>Clothing</option>
+              <option>Shoes</option>
+              <option>Bags</option>
+              <option>Accessories</option>
+              <option>Home</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="productDescription">Description</label>
+        <textarea id="productDescription" placeholder="Describe your item..."></textarea>
+
+        <label for="productSizes">Sizes (separate with commas)</label>
+        <input id="productSizes" placeholder="XS, S, M, L">
+
+        <label for="productImage">Product photo</label>
+        <input id="productImage" type="file" accept="image/*">
+        <p class="small">When editing, leave the photo field empty to keep the existing photo.</p>
+
+        <button type="submit" id="saveProduct">Add product</button>
+        <button type="button" id="cancelEdit" class="secondary hidden">Cancel edit</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Your products</h2>
+      <div id="productList">Loading products...</div>
+    </section>
+  </div>
+</main>
+
+<script>
+const SUPABASE_URL = "https://wagfidpkqjpdqqkzoaij.supabase.co";
+const SUPABASE_KEY = "sb_publishable_82SBdzzyqXtErcDWrTnM7w_aw2TGM2t";
+const ADMIN_EMAIL = "jastooocool1@gmail.com";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = id => document.getElementById(id);
+
+function message(text) {
+  $("message").textContent = text;
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
+}
+
+async function requireAdmin() {
+  const {data, error} = await db.auth.getUser();
+  if (error || !data.user) {
+    window.location.href = "signup.html";
+    return false;
+  }
+
+  if ((data.user.email || "").toLowerCase() !== ADMIN_EMAIL) {
+    message("Access denied. This account is not authorised to manage Easy Buy.");
+    return false;
+  }
+
+  message("Signed in as " + data.user.email + " — administrator access granted.");
+  $("adminArea").classList.remove("hidden");
+  await loadSettings();
+  await loadProducts();
+  return true;
+}
+
+async function uploadImage(file, prefix) {
+  if (!file) return "";
+  if (!file.type.startsWith("image/")) throw new Error("Please choose an image file.");
+  if (file.size > 5 * 1024 * 1024) throw new Error("Images must be smaller than 5 MB.");
+
+  const extension = (file.name.split(".").pop() || "jpg").toLowerCase();
+  const path = prefix + "/" + crypto.randomUUID() + "." + extension;
+
+  const {error} = await db.storage.from("product-images").upload(path, file, {
+    cacheControl:"3600",
+    upsert:false,
+    contentType:file.type
+  });
+
+  if (error) throw error;
+
+  const {data} = db.storage.from("product-images").getPublicUrl(path);
+  return data.publicUrl;
+}
+
+async function loadSettings() {
+  const {data, error} = await db.from("site_settings")
+    .select("*").eq("id", 1).maybeSingle();
+
+  if (error) {
+    message("Could not load shop settings: " + error.message);
+    return;
+  }
+  if (data) $("shopName").value = data.shop_name || "Easy Buy";
+}
+
+$("saveSettings").addEventListener("click", async () => {
+  try {
+    $("saveSettings").disabled = true;
+    let bannerUrl = "";
+
+    const file = $("bannerFile").files[0];
+    if (file) bannerUrl = await uploadImage(file, "banners");
+
+    const update = {
+      id:1,
+      shop_name:$("shopName").value.trim() || "Easy Buy",
+      updated_at:new Date().toISOString()
+    };
+    if (bannerUrl) update.banner_url = bannerUrl;
+
+    const {error} = await db.from("site_settings").upsert(update);
+    if (error) throw error;
+
+    message("Shop settings saved successfully.");
+    $("bannerFile").value = "";
+  } catch (error) {
+    message("Could not save settings: " + error.message);
+  } finally {
+    $("saveSettings").disabled = false;
+  }
+});
+
+async function loadProducts() {
+  $("productList").textContent = "Loading products...";
+
+  const {data, error} = await db.from("products")
+    .select("*").order("created_at", {ascending:false});
+
+  if (error) {
+    $("productList").textContent = "Could not load products: " + error.message;
+    return;
+  }
+
+  $("productList").replaceChildren();
+
+  if (!data.length) {
+    $("productList").textContent = "No products yet. Add your first product above!";
+    return;
+  }
+
+  data.forEach(product => {
+    const item = document.createElement("div");
+    item.className = "product";
+
+    const image = document.createElement("img");
+    image.alt = product.name;
+    image.src = product.image_url || "";
+    if (!product.image_url) image.style.visibility = "hidden";
+
+    const info = document.createElement("div");
+    info.className = "product-info";
+    info.innerHTML =
+      "<strong>" + escapeHTML(product.name) + "</strong>" +
+      "<p>£" + Number(product.price).toFixed(2) +
+      " · " + escapeHTML(product.category) + "</p>";
+
+    const edit = document.createElement("button");
+    edit.className = "secondary";
+    edit.textContent = "Edit";
+    edit.addEventListener("click", () => editProduct(product));
+
+    const remove = document.createElement("button");
+    remove.className = "danger";
+    remove.textContent = "Delete";
+    remove.addEventListener("click", () => deleteProduct(product));
+
+    item.append(image, info, edit, remove);
+    $("productList").append(item);
+  });
+}
+
+function editProduct(product) {
+  $("productId").value = product.id;
+  $("productName").value = product.name;
+  $("productPrice").value = product.price;
+  $("productCategory").value = product.category || "Other";
+  $("productDescription").value = product.description || "";
+  $("productSizes").value = (product.sizes || []).join(", ");
+  $("productImage").value = "";
+  $("formTitle").textContent = "Edit product";
+  $("saveProduct").textContent = "Save changes";
+  $("cancelEdit").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function resetForm() {
+  $("productForm").reset();
+  $("productId").value = "";
+  $("formTitle").textContent = "Add a new product";
+  $("saveProduct").textContent = "Add product";
+  $("cancelEdit").classList.add("hidden");
+}
+
+$("cancelEdit").addEventListener("click", resetForm);
+
+$("productForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  try {
+    $("saveProduct").disabled = true;
+    const id = $("productId").value;
+    const file = $("productImage").files[0];
+    let imageUrl = "";
+
+    if (file) imageUrl = await uploadImage(file, "products");
+
+    const product = {
+      name:$("productName").value.trim(),
+      price:Number($("productPrice").value),
+      category:$("productCategory").value,
+      description:$("productDescription").value.trim(),
+      sizes:$("productSizes").value.split(",").map(s => s.trim()).filter(Boolean),
+      updated_at:new Date().toISOString()
+    };
+
+    if (!product.name || !Number.isFinite(product.price) || product.price < 0) {
+      throw new Error("Please enter a product name and a valid price.");
+    }
+    if (imageUrl) product.image_url = imageUrl;
+
+    let result;
+    if (id) {
+      result = await db.from("products").update(product).eq("id", id);
+    } else {
+      if (!imageUrl) product.image_url = "";
+      result = await db.from("products").insert(product);
+    }
+
+    if (result.error) throw result.error;
+
+    message(id ? "Product updated!" : "New product added!");
+    resetForm();
+    await loadProducts();
+  } catch (error) {
+    message("Could not save product: " + error.message);
+  } finally {
+    $("saveProduct").disabled = false;
+  }
+});
+
+async function deleteProduct(product) {
+  if (!confirm('Delete "' + product.name + '"? This cannot be undone.')) return;
+
+  const {error} = await db.from("products").delete().eq("id", product.id);
+  if (error) {
+    message("Could not delete product: " + error.message);
+    return;
+  }
+  message("Product deleted.");
+  await loadProducts();
+}
+
+$("signOut").addEventListener("click", async () => {
+  await db.auth.signOut();
+  window.location.href = "signup.html";
+});
+
+requireAdmin();
+</script>
+</body>
+</html>
+
