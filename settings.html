@@ -1,1 +1,345 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Easy Buy | Settings</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root {
+  --bg:#f7f2ec; --card:#fffdfb; --text:#30251f;
+  --muted:#89796e; --accent:#80543d; --border:#eadfd5;
+}
+body.dark {
+  --bg:#211c19; --card:#302823; --text:#f7eee7;
+  --muted:#c1afa2; --accent:#b98969; --border:#514239;
+}
+body.mocha {
+  --bg:#e8d8c9; --card:#f5ebe1; --text:#38251b;
+  --muted:#806b5b; --accent:#70452f; --border:#d6c1af;
+}
+* {box-sizing:border-box}
+body {
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:Arial,sans-serif; transition:.2s;
+}
+header {
+  background:var(--card); border-bottom:1px solid var(--border);
+  padding:20px 6%; display:flex; justify-content:space-between;
+  align-items:center;
+}
+header a {color:var(--accent);text-decoration:none}
+.logo {font-family:Georgia,serif;font-size:27px;font-weight:bold}
+main {max-width:950px;margin:35px auto;padding:0 18px}
+h1 {font-family:Georgia,serif;font-size:34px;margin-bottom:8px}
+.intro {color:var(--muted);margin-bottom:25px}
+.layout {display:grid;grid-template-columns:220px 1fr;gap:20px}
+nav,.panel {
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:20px;
+}
+nav button {
+  display:block;width:100%;text-align:left;padding:13px;
+  margin-bottom:6px;border:0;border-radius:8px;
+  background:transparent;color:var(--text);cursor:pointer;font-size:14px;
+}
+nav button.active {background:var(--accent);color:white}
+section {display:none}
+section.active {display:block}
+h2 {font-family:Georgia,serif;margin-top:0}
+.field {margin:17px 0}
+label {display:block;font-size:13px;font-weight:bold;margin-bottom:7px}
+input,select {
+  width:100%;padding:13px;border:1px solid var(--border);
+  border-radius:8px;background:var(--card);color:var(--text);
+  font-size:15px;
+}
+.check {display:flex;align-items:center;gap:10px;margin:18px 0}
+.check input {width:auto}
+.primary,.secondary {
+  border:0;border-radius:30px;padding:13px 22px;
+  cursor:pointer;font-weight:bold;margin-top:10px;
+}
+.primary {background:var(--accent);color:white}
+.secondary {background:var(--border);color:var(--text)}
+.note {color:var(--muted);font-size:13px;line-height:1.6}
+.status {margin-top:14px;font-size:14px;color:var(--accent)}
+.placeholder {
+  padding:18px;background:var(--bg);border-radius:10px;
+  line-height:1.6;color:var(--muted)
+}
+@media(max-width:650px) {
+  .layout {grid-template-columns:1fr}
+  nav {display:grid;grid-template-columns:1fr 1fr;gap:5px}
+  nav button {margin:0}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Easy Buy</div>
+  <a href="index.html">← Back to shop</a>
+</header>
+
+<main>
+  <h1>My Settings</h1>
+  <p class="intro">Manage your Easy Buy account and preferences.</p>
+
+  <div class="layout">
+    <nav>
+      <button class="active" data-tab="personal">Personal information</button>
+      <button data-tab="orders">My orders</button>
+      <button data-tab="addresses">Delivery addresses</button>
+      <button data-tab="notifications">Notifications</button>
+      <button data-tab="appearance">Appearance</button>
+      <button data-tab="security">Security</button>
+    </nav>
+
+    <div class="panel">
+      <section id="personal" class="active">
+        <h2>Personal information</h2>
+        <p class="note">Update the details linked to your account.</p>
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" placeholder="Your full name">
+        </div>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input id="email" type="email" placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="dob">Date of birth</label>
+          <input id="dob" type="date">
+        </div>
+        <button class="primary" id="saveProfile">Save changes</button>
+        <p class="status" id="profileStatus"></p>
+      </section>
+
+      <section id="orders">
+        <h2>My orders</h2>
+        <div class="placeholder">
+          Your order history will appear here once Easy Buy checkout
+          and order storage have been connected.
+        </div>
+      </section>
+
+      <section id="addresses">
+        <h2>Delivery addresses</h2>
+        <div class="placeholder">
+          Saved delivery addresses will appear here once we set up
+          your secure address database.
+        </div>
+      </section>
+
+      <section id="notifications">
+        <h2>Notifications</h2>
+        <p class="note">Choose which emails you'd like to receive.</p>
+        <label class="check">
+          <input type="checkbox" id="offers"> Offers and special discounts
+        </label>
+        <label class="check">
+          <input type="checkbox" id="updates"> Order and account updates
+        </label>
+        <button class="primary" id="saveNotifications">Save preferences</button>
+        <p class="status" id="notificationStatus"></p>
+      </section>
+
+      <section id="appearance">
+        <h2>Appearance</h2>
+        <p class="note">Choose how Easy Buy looks on this device.</p>
+        <div class="field">
+          <label for="theme">Choose your theme</label>
+          <select id="theme">
+            <option value="light">Light cream</option>
+            <option value="dark">Dark</option>
+            <option value="mocha">Mocha</option>
+          </select>
+        </div>
+        <button class="primary" id="saveTheme">Apply theme</button>
+        <p class="status" id="themeStatus"></p>
+      </section>
+
+      <section id="security">
+        <h2>Security</h2>
+        <p class="note">Change your account password.</p>
+        <div class="field">
+          <label for="password">New password</label>
+          <input id="password" type="password"
+                 placeholder="At least 8 characters">
+        </div>
+        <button class="primary" id="changePassword">Update password</button>
+        <p class="status" id="passwordStatus"></p>
+        <hr style="border:0;border-top:1px solid var(--border);margin:25px 0">
+        <h2>Sign out</h2>
+        <p class="note">Sign out of your Easy Buy account on this device.</p>
+        <button class="secondary" id="signOut">Sign out</button>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script>
+const SUPABASE_URL = "https://wagfidpkqjpdqqkzoaij.supabase.co";
+const SUPABASE_KEY = "sb_publishable_82SBdzzyqXtErcDWrTnM7w_aw2TGM2t";
+
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let currentUser = null;
+
+const status = (id, message) => {
+  document.getElementById(id).textContent = message;
+};
+
+// Tabs
+document.querySelectorAll("nav button").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll("nav button").forEach(b =>
+      b.classList.remove("active")
+    );
+    document.querySelectorAll("section").forEach(s =>
+      s.classList.remove("active")
+    );
+    button.classList.add("active");
+    document.getElementById(button.dataset.tab).classList.add("active");
+  });
+});
+
+// Theme
+function applyTheme(theme) {
+  document.body.classList.remove("dark", "mocha");
+  if (theme !== "light") document.body.classList.add(theme);
+  document.getElementById("theme").value = theme;
+}
+
+const savedTheme = localStorage.getItem("easybuy-theme") || "light";
+applyTheme(savedTheme);
+
+document.getElementById("saveTheme").addEventListener("click", () => {
+  const theme = document.getElementById("theme").value;
+  localStorage.setItem("easybuy-theme", theme);
+  applyTheme(theme);
+  status("themeStatus", "Your theme has been saved on this device.");
+});
+
+// Load account
+async function loadAccount() {
+  const { data, error } = await client.auth.getUser();
+
+  if (error || !data.user) {
+    document.querySelector("main").innerHTML =
+      '<h1>Please log in</h1><p>You need to sign in before viewing your settings.</p><a href="signup.html">Go to sign in</a>';
+    return;
+  }
+
+  currentUser = data.user;
+  const details = currentUser.user_metadata || {};
+
+  document.getElementById("name").value = details.full_name || "";
+  document.getElementById("email").value = currentUser.email || "";
+  document.getElementById("dob").value = details.date_of_birth || "";
+  document.getElementById("offers").checked =
+    details.email_offers === true;
+  document.getElementById("updates").checked =
+    details.email_updates !== false;
+}
+
+// Save profile
+document.getElementById("saveProfile").addEventListener("click", async () => {
+  if (!currentUser) return;
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const dob = document.getElementById("dob").value;
+
+  if (!name || !email) {
+    status("profileStatus", "Please enter your name and email.");
+    return;
+  }
+
+  const { error: detailsError } = await client.auth.updateUser({
+    data: {
+      ...currentUser.user_metadata,
+      full_name: name,
+      date_of_birth: dob
+    }
+  });
+
+  if (detailsError) {
+    status("profileStatus", detailsError.message);
+    return;
+  }
+
+  if (email !== currentUser.email) {
+    const { error } = await client.auth.updateUser({ email });
+    if (error) {
+      status("profileStatus", "Details saved, but email update failed: " + error.message);
+      return;
+    }
+    status("profileStatus", "Details saved. Check your email to confirm the email change.");
+  } else {
+    status("profileStatus", "Your details have been saved!");
+  }
+
+  const { data } = await client.auth.getUser();
+  currentUser = data.user;
+});
+
+// Save notifications
+document.getElementById("saveNotifications").addEventListener("click", async () => {
+  if (!currentUser) return;
+
+  const { error } = await client.auth.updateUser({
+    data: {
+      ...currentUser.user_metadata,
+      email_offers: document.getElementById("offers").checked,
+      email_updates: document.getElementById("updates").checked
+    }
+  });
+
+  if (error) {
+    status("notificationStatus", error.message);
+  } else {
+    const { data } = await client.auth.getUser();
+    currentUser = data.user;
+    status("notificationStatus", "Your preferences have been saved!");
+  }
+});
+
+// Change password
+document.getElementById("changePassword").addEventListener("click", async () => {
+  const password = document.getElementById("password").value;
+
+  if (password.length < 8) {
+    status("passwordStatus", "Please use at least 8 characters.");
+    return;
+  }
+
+  const { error } = await client.auth.updateUser({ password });
+
+  if (error) {
+    status("passwordStatus", error.message);
+  } else {
+    document.getElementById("password").value = "";
+    status("passwordStatus", "Your password has been updated!");
+  }
+});
+
+// Sign out
+document.getElementById("signOut").addEventListener("click", async () => {
+  const { error } = await client.auth.signOut();
+  if (error) {
+    status("passwordStatus", error.message);
+  } else {
+    window.location.href = "signup.html";
+  }
+});
+
+loadAccount();
+</script>
+</body>
+</html>
+
