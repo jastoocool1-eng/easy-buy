@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f8f6f1"><meta name="description" content="Easy Buy — considered style, discovered daily.">
+<meta name="theme-color" content="#f8f6f1">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/easybuy-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="./icons/easybuy-192.png"><meta name="description" content="Easy Buy — considered style, discovered daily.">
 <title>Easy Buy — Considered style, discovered daily</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -51,5 +54,13 @@ function closeModal(){document.getElementById('modalBack').classList.remove('ope
 function openBag(){drawBag();document.getElementById('bagDrawer').classList.add('open')}function closeBag(){document.getElementById('bagDrawer').classList.remove('open')}function drawBag(){let body=document.getElementById('bagBody'),foot=document.getElementById('bagFoot');if(!state.bag.length){body.innerHTML=`<div class="empty"><h2>${t('bagEmpty')}</h2><p class="muted">${t('bagEmptySub')||'Add a piece to get started.'}</p><button class="btn" onclick="closeBag();go('shop')">${t('continue')}</button></div>`;foot.innerHTML='';return}body.innerHTML=state.bag.map((it,i)=>{let p=products.find(x=>x.id===it.id);return `<div class="lineitem"><img src="${p.img}"><div><strong>${p.name}</strong><small>${it.size} · ${money(p.price)}</small><div class="qty"><button onclick="changeQty(${i},-1)">−</button>${it.qty}<button onclick="changeQty(${i},1)">+</button><button class="textlink" onclick="removeBag(${i})">${t('remove')}</button></div></div><strong>${money(p.price*it.qty)}</strong></div>`}).join('');let total=state.bag.reduce((sum,it)=>sum+products.find(p=>p.id===it.id).price*it.qty,0);foot.innerHTML=`<div style="display:flex;justify-content:space-between;margin-bottom:14px"><strong>${t('subtotal')}</strong><strong>${money(total)}</strong></div><button class="btn" style="width:100%" onclick="checkout()">${t('checkout')}</button><small class="muted">${t('demoNote')}</small>`}
 function changeQty(i,d){state.bag[i].qty+=d;if(state.bag[i].qty<1)state.bag.splice(i,1);save();drawBag()}function removeBag(i){state.bag.splice(i,1);save();drawBag()}function checkout(){toast(t('checkoutDemo'));}function toast(s){let el=document.getElementById('toast');el.textContent=s;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2300)}function newsletterSubmit(e){e.preventDefault();toast(t('newsletterThanks'));e.target.reset()}function helpSubmit(e){e.preventDefault();toast(t('messageThanks'));e.target.reset()}function saveProfile(e){e.preventDefault();let f=new FormData(e.target);state.name=f.get('name');state.email=f.get('email');save();toast('Profile saved');render()}function clearData(){if(confirm('Clear your favourites, bag and local preferences?')){state.wish=[];state.bag=[];state.orders=[];state.lang='en';state.currency='GBP';state.theme='light';save();render();toast('Local shopping data cleared')}}
 document.getElementById('menuToggle').addEventListener('click',()=>document.getElementById('mobileNav').classList.toggle('hidden'));document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeBag()}});document.getElementById('year').textContent=new Date().getFullYear();render();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js', { scope: './' })
+      .catch(error => console.warn('Easy Buy offline support could not be enabled:', error));
+  });
+}
 </script>
 </body></html>

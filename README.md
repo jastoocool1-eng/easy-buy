@@ -17,3 +17,13 @@ A complete static storefront redesign for GitHub Pages.
 
 ## Important limitations
 This is a front-end static website. Sign-up, secure authentication, real checkout/payments, email delivery, server-side orders and multi-user data storage are not implemented. The sample product catalogue and external image URLs are placeholders to customise. Settings, favourites and bag are stored in the visitor's browser using local storage.
+
+
+## Install Easy Buy as an app (PWA)
+The website now includes a web app manifest, app icons and a service worker for an installable app experience and basic offline app-shell caching. Publish the files at the repository root over HTTPS.
+
+- **Android / Chrome:** open the Easy Buy website, then use the browser menu and choose **Install app** or **Add to Home screen**.
+- **iPhone / iPad / Safari:** open the website, tap **Share**, then **Add to Home Screen**.
+- **Windows / Edge or Chrome:** use the install icon in the address bar, or the browser menu's **Install Easy Buy** option.
+
+This is an installable web app, not yet a Play Store or Apple App Store listing. Google sign-in, secure accounts, owner permissions and payments still require backend configuration.
