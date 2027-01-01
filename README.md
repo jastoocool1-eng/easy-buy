@@ -1,16 +1,29 @@
-# EasyBuy marketplace refresh
+# Easy Buy storefront
 
-This is the EasyBuy website and installable PWA package. The brand remains EasyBuy.
+A complete static storefront redesign for GitHub Pages.
 
-## Upload
-Upload the contents of this folder to the root of the existing GitHub Pages repository, replacing the older files, then commit. Keep the repository and Pages URL unchanged.
+## Publish
+1. Extract this ZIP on your computer.
+2. Open the existing `easy-buy` GitHub repository.
+3. Upload the contents of this folder to the repository root, replacing the old `index.html`, `shop.json`, and `robots.txt` if present.
+4. Commit the changes. GitHub Pages will publish the update.
 
 ## Included
-- Responsive marketplace-style homepage and product browsing
-- Search, category filters, sorting, favourites and shopping bag demo
-- Mobile-specific layout with bottom navigation
-- EasyBuy lavender, charcoal and white visual identity
-- PWA manifest, icons and service worker
+- Responsive editorial-style homepage and category pages
+- Product quick views, size selection, favourites and shopping bag
+- Search and category/sort controls
+- Settings panels for English/French/Spanish, GBP/EUR/USD, theme, notification preferences, privacy and local profile
+- Orders, help, discovery and newsletter demo pages
 
 ## Important limitations
-Product data and shopping interactions are demo/local-browser features. This package does not provide real seller accounts, secure authentication, inventory sync, messaging, payment processing, or order fulfilment. Those require a backend and payment provider integration.
+This is a front-end static website. Sign-up, secure authentication, real checkout/payments, email delivery, server-side orders and multi-user data storage are not implemented. The sample product catalogue and external image URLs are placeholders to customise. Settings, favourites and bag are stored in the visitor's browser using local storage.
+
+
+## Install Easy Buy as an app (PWA)
+The website now includes a web app manifest, app icons and a service worker for an installable app experience and basic offline app-shell caching. Publish the files at the repository root over HTTPS.
+
+- **Android / Chrome:** open the Easy Buy website, then use the browser menu and choose **Install app** or **Add to Home screen**.
+- **iPhone / iPad / Safari:** open the website, tap **Share**, then **Add to Home Screen**.
+- **Windows / Edge or Chrome:** use the install icon in the address bar, or the browser menu's **Install Easy Buy** option.
+
+This is an installable web app, not yet a Play Store or Apple App Store listing. Google sign-in, secure accounts, owner permissions and payments still require backend configuration.
