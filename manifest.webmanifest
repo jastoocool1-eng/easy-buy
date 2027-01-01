@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Easy Buy",
+  "short_name": "Easy Buy",
+  "description": "Discover your next favourite on EasyBuy.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#8064a8",
+  "icons": [
+    {"src": "./icons/easybuy-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./icons/easybuy-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
